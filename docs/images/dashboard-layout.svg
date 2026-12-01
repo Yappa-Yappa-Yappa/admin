@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <title id="t">Admin dashboard layout wireframe</title>
+  <desc id="d">A wireframe of the admin dashboard on desktop and on a phone. Desktop has a sidebar and a grid of user profile cards. The phone has a top bar with a menu button and stacked cards.</desc>
+
+  <rect x="1" y="1" width="958" height="518" rx="20" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="32" y="38" font-size="13" font-weight="700" fill="#6b7280" letter-spacing="1.5">WIREFRAME, NOT A SCREENSHOT</text>
+
+  <!-- Desktop frame -->
+  <rect x="32" y="56" width="620" height="432" rx="14" fill="#f9fafb" stroke="#d1d5db"/>
+  <text x="48" y="80" font-size="12" fill="#6b7280">Desktop  (md and up)</text>
+
+  <!-- sidebar -->
+  <rect x="44" y="92" width="130" height="384" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="58" y="118" font-size="14" font-weight="700" fill="#4338ca">Yappa Admin</text>
+  <g font-size="12" fill="#4b5563">
+    <rect x="54" y="132" width="110" height="26" rx="8" fill="#eef2ff"/>
+    <text x="64" y="149" fill="#4338ca" font-weight="700">Overview</text>
+    <text x="64" y="178">Reports</text>
+    <text x="64" y="204">Users</text>
+    <text x="64" y="230">Audit Logs</text>
+    <text x="64" y="256">Features</text>
+    <text x="64" y="282">Feedbacks</text>
+    <text x="64" y="308">Settings</text>
+    <text x="64" y="452" fill="#e11d48">Sign out</text>
+  </g>
+
+  <!-- content header -->
+  <text x="192" y="118" font-size="16" font-weight="700" fill="#111827">Users</text>
+  <rect x="192" y="130" width="220" height="26" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+  <text x="204" y="148" font-size="11" fill="#9ca3af">Search name, username or email</text>
+
+  <!-- profile cards -->
+  <g>
+    <rect x="192" y="172" width="136" height="150" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+    <rect x="192" y="172" width="136" height="48" rx="12" fill="#c7d2fe"/>
+    <rect x="192" y="196" width="136" height="24" fill="#c7d2fe"/>
+    <circle cx="260" cy="224" r="22" fill="#6366f1" stroke="#ffffff" stroke-width="4"/>
+    <rect x="226" y="256" width="68" height="8" rx="4" fill="#374151"/>
+    <rect x="236" y="272" width="48" height="6" rx="3" fill="#9ca3af"/>
+    <rect x="216" y="292" width="36" height="14" rx="7" fill="#e0e7ff"/>
+    <rect x="258" y="292" width="42" height="14" rx="7" fill="#d1fae5"/>
+
+    <rect x="340" y="172" width="136" height="150" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+    <rect x="340" y="172" width="136" height="48" rx="12" fill="#ddd6fe"/>
+    <rect x="340" y="196" width="136" height="24" fill="#ddd6fe"/>
+    <circle cx="408" cy="224" r="22" fill="#8b5cf6" stroke="#ffffff" stroke-width="4"/>
+    <rect x="374" y="256" width="68" height="8" rx="4" fill="#374151"/>
+    <rect x="384" y="272" width="48" height="6" rx="3" fill="#9ca3af"/>
+    <rect x="364" y="292" width="36" height="14" rx="7" fill="#e0e7ff"/>
+    <rect x="406" y="292" width="42" height="14" rx="7" fill="#fef3c7"/>
+
+    <rect x="488" y="172" width="148" height="150" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+    <rect x="488" y="172" width="148" height="48" rx="12" fill="#bfdbfe"/>
+    <rect x="488" y="196" width="148" height="24" fill="#bfdbfe"/>
+    <circle cx="562" cy="224" r="22" fill="#3b82f6" stroke="#ffffff" stroke-width="4"/>
+    <rect x="528" y="256" width="68" height="8" rx="4" fill="#374151"/>
+    <rect x="538" y="272" width="48" height="6" rx="3" fill="#9ca3af"/>
+    <rect x="518" y="292" width="36" height="14" rx="7" fill="#e0e7ff"/>
+    <rect x="560" y="292" width="42" height="14" rx="7" fill="#d1fae5"/>
+  </g>
+
+  <!-- modal hint -->
+  <rect x="192" y="340" width="444" height="124" rx="12" fill="#ffffff" stroke="#a5b4fc" stroke-dasharray="6 5"/>
+  <text x="208" y="364" font-size="12" font-weight="700" fill="#4338ca">Select a card to open the profile modal</text>
+  <text x="208" y="386" font-size="12" fill="#4b5563">Larger banner and avatar, bio, post / comment / follower counts,</text>
+  <text x="208" y="404" font-size="12" fill="#4b5563">email, joined date, verified and account status, user ID.</text>
+  <text x="208" y="436" font-size="12" fill="#6b7280">Close with the X, a click outside, or Escape.</text>
+
+  <!-- Phone frame -->
+  <rect x="700" y="56" width="228" height="432" rx="28" fill="#f9fafb" stroke="#d1d5db" stroke-width="2"/>
+  <text x="716" y="80" font-size="12" fill="#6b7280">Phone  (below md)</text>
+
+  <rect x="714" y="92" width="200" height="44" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect x="724" y="106" width="18" height="3" rx="1.5" fill="#374151"/>
+  <rect x="724" y="112" width="18" height="3" rx="1.5" fill="#374151"/>
+  <rect x="724" y="118" width="18" height="3" rx="1.5" fill="#374151"/>
+  <text x="752" y="119" font-size="13" font-weight="700" fill="#4338ca">Yappa Admin</text>
+
+  <g>
+    <rect x="714" y="150" width="200" height="150" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+    <rect x="714" y="150" width="200" height="46" rx="12" fill="#c7d2fe"/>
+    <rect x="714" y="172" width="200" height="24" fill="#c7d2fe"/>
+    <circle cx="814" cy="200" r="22" fill="#6366f1" stroke="#ffffff" stroke-width="4"/>
+    <rect x="780" y="232" width="68" height="8" rx="4" fill="#374151"/>
+    <rect x="790" y="248" width="48" height="6" rx="3" fill="#9ca3af"/>
+    <rect x="768" y="268" width="36" height="14" rx="7" fill="#e0e7ff"/>
+    <rect x="810" y="268" width="42" height="14" rx="7" fill="#d1fae5"/>
+
+    <rect x="714" y="314" width="200" height="150" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+    <rect x="714" y="314" width="200" height="46" rx="12" fill="#ddd6fe"/>
+    <rect x="714" y="336" width="200" height="24" fill="#ddd6fe"/>
+    <circle cx="814" cy="364" r="22" fill="#8b5cf6" stroke="#ffffff" stroke-width="4"/>
+    <rect x="780" y="396" width="68" height="8" rx="4" fill="#374151"/>
+    <rect x="790" y="412" width="48" height="6" rx="3" fill="#9ca3af"/>
+  </g>
+</svg>
