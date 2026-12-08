@@ -1,5 +1,9 @@
-import { useEffect } from "react";
-import { X } from "lucide-react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { BadgeCheck, ShieldCheck, ShieldOff, X } from "lucide-react";
+import { updateUserRole, verifyUser } from "../api/admin";
+import { getErrorMessage } from "../api/axiosInstance";
+import { useAuth } from "../hooks/useAuth";
 import Badge from "./ui/Badge";
 import UserStatus from "./UserStatus";
 import { formatDateTime } from "../utils/format";
@@ -24,7 +28,99 @@ function Count({ label, value }) {
   );
 }
 
-export default function UserModal({ user, onClose }) {
+function UserActions({ user, onUpdated }) {
+  const { user: currentAdmin } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [confirmingRole, setConfirmingRole] = useState(false);
+
+  const isSelf = user.id === currentAdmin?.id;
+  const isAdmin = user.role === "ADMIN";
+  const RoleIcon = isAdmin ? ShieldOff : ShieldCheck;
+
+  // The server refuses self role changes, so there is nothing to offer.
+  if (isSelf && user.isVerified) return null;
+
+  const run = async (request, successMessage) => {
+    setBusy(true);
+    try {
+      onUpdated(await request());
+      toast.success(successMessage);
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Could not update the user."));
+    } finally {
+      setBusy(false);
+      setConfirmingRole(false);
+    }
+  };
+
+  const changeRole = () =>
+    run(
+      () => updateUserRole(user.id, isAdmin ? "USER" : "ADMIN"),
+      isAdmin ? "Admin access removed" : "User is now an admin",
+    );
+
+  const secondaryButton =
+    "flex items-center gap-1.5 rounded-xl border border-black/10 px-3.5 py-2 text-sm font-semibold text-neutral-700 transition hover:bg-black/5 disabled:opacity-50 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-white/5";
+
+  return (
+    <div className="mt-5 border-t border-black/5 pt-4 dark:border-neutral-800">
+      {confirmingRole ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-neutral-700 dark:text-neutral-300">
+            {isAdmin
+              ? `Remove admin access from @${user.username}?`
+              : `Give @${user.username} full admin access?`}
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setConfirmingRole(false)}
+              className={secondaryButton}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={changeRole}
+              className="rounded-xl bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+            >
+              Confirm
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-wrap justify-end gap-2">
+          {!user.isVerified && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => run(() => verifyUser(user.id), "User verified")}
+              className={secondaryButton}
+            >
+              <BadgeCheck className="h-4 w-4" />
+              Mark as verified
+            </button>
+          )}
+          {!isSelf && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setConfirmingRole(true)}
+              className={secondaryButton}
+            >
+              <RoleIcon className="h-4 w-4" />
+              {isAdmin ? "Remove admin" : "Make admin"}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function UserModal({ user, onClose, onUpdated }) {
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") onClose();
@@ -106,6 +202,8 @@ export default function UserModal({ user, onClose }) {
               </Fact>
             </div>
           </div>
+
+          <UserActions user={user} onUpdated={onUpdated} />
         </div>
       </div>
     </div>

@@ -75,6 +75,14 @@ export default function User() {
   );
   const closeModal = useCallback(() => setSelected(null), []);
 
+  // Show the change in the open modal right away, then refresh the cards.
+  const handleUpdated = (changes) => {
+    setSelected((current) =>
+      current?.id === changes.id ? { ...current, ...changes } : current,
+    );
+    reload();
+  };
+
   const handleSearch = (event) => {
     event.preventDefault();
     setPage(1);
@@ -132,7 +140,9 @@ export default function User() {
         </>
       )}
 
-      {selected && <UserModal user={selected} onClose={closeModal} />}
+      {selected && (
+        <UserModal user={selected} onClose={closeModal} onUpdated={handleUpdated} />
+      )}
     </>
   );
 }
