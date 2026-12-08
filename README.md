@@ -64,7 +64,7 @@ flowchart LR
 | --- | --- | --- |
 | Overview | Totals for users, new users, posts, comments, pending reports, and audit events | `GET /admin/stats` |
 | Reports | Filter by status, see the reported post, comment or user with image thumbnails, then Resolve or Dismiss | `GET /reports`, `PATCH /reports/:id` |
-| Users | Search users and browse them as profile cards (banner, avatar, info). Click a card for a detail modal | `GET /admin/users` |
+| Users | Search users and browse them as profile cards (banner, avatar, info). Click a card for a detail modal, where you can make or remove an admin (not yourself) and mark an unverified user as verified | `GET /admin/users`, `PATCH /admin/users/:id/role`, `PATCH /admin/users/:id/verify` |
 | Audit Logs | Page through sign-ins, password changes and other events, filtered by action | `GET /admin/audit-logs` |
 | Features | Placeholder: the server has no feature-flag support yet | none |
 | Feedbacks | Placeholder: the server does not collect feedback yet | none |
