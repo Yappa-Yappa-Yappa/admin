@@ -10,6 +10,16 @@ export const getUsers = async ({ page = 1, limit = 20, search = "" } = {}) => {
   return res.data.data;
 };
 
+export const updateUserRole = async (userId, role) => {
+  const res = await api.patch(`/admin/users/${userId}/role`, { role });
+  return res.data.data;
+};
+
+export const verifyUser = async (userId) => {
+  const res = await api.patch(`/admin/users/${userId}/verify`);
+  return res.data.data;
+};
+
 export const getAuditLogs = async ({ page = 1, limit = 20, action = "" } = {}) => {
   const res = await api.get("/admin/audit-logs", { params: { page, limit, action } });
   return res.data.data;
